@@ -178,7 +178,7 @@ export default function AddListing() {
               name="location"
               value={formData.location}
               onChange={handleChange}
-              placeholder="e.g., Sector 17, Chandigarh"
+              placeholder="e.g., Sector 17, Location"
               required
             />
           </div>

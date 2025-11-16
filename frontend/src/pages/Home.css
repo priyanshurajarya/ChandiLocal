@@ -112,6 +112,8 @@
   overflow-x: auto;
   padding-bottom: var(--space-2);
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
 }
 
 .filters::-webkit-scrollbar {
@@ -138,6 +140,9 @@
   white-space: nowrap;
   font-weight: 700;
   color: var(--text-primary);
+  flex-shrink: 0;
+  min-width: fit-content;
+  font-size: var(--text-base);
 }
 
 .filter-chip:hover {
@@ -286,10 +291,34 @@
 
   .filters {
     gap: var(--space-2);
+    margin-bottom: var(--space-6);
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-chip {
+    padding: var(--space-3) var(--space-5);
+    font-size: var(--text-sm);
+    min-width: auto;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .filters::-webkit-scrollbar {
+    height: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .filters {
+    gap: var(--space-2);
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
   }
 
   .filter-chip {
     padding: var(--space-2) var(--space-4);
-    font-size: var(--text-sm);
+    font-size: var(--text-xs);
+    letter-spacing: 0.3px;
   }
 }

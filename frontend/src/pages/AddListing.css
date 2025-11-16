@@ -4,12 +4,12 @@
 }
 
 .add-listing-header {
-  background: linear-gradient(135deg, #FF8A65 0%, #E64A19 50%, #D84315 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
   color: white;
   padding: var(--space-8) var(--space-4);
   margin-bottom: var(--space-8);
   border-radius: 0;
-  box-shadow: 0 8px 24px rgba(255, 138, 101, 0.2);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2);
 }
 
 .add-listing-header h1 {
@@ -52,7 +52,7 @@
   font-size: var(--text-base);
   transition: all var(--transition-base);
   font-family: inherit;
-  background-color: rgba(255, 138, 101, 0.02);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
 }
 
 .form-group input:focus,
@@ -60,8 +60,8 @@
 .form-group select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 138, 101, 0.15);
-  background-color: rgba(255, 138, 101, 0.05);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
 }
 
 .form-group textarea {
@@ -76,13 +76,13 @@
   text-align: center;
   cursor: pointer;
   transition: all var(--transition-base);
-  background: linear-gradient(135deg, rgba(255, 138, 101, 0.05) 0%, rgba(255, 171, 145, 0.05) 100%);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
 }
 
 .image-uploader:hover {
   border-color: var(--primary-dark);
-  background: linear-gradient(135deg, rgba(255, 138, 101, 0.1) 0%, rgba(255, 171, 145, 0.1) 100%);
-  box-shadow: 0 8px 20px rgba(255, 138, 101, 0.15);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
 }
 
 .image-uploader input[type="file"] {
@@ -138,13 +138,13 @@
   border: 2px solid var(--border);
   border-radius: 10px;
   min-height: 44px;
-  background-color: rgba(255, 138, 101, 0.02);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
   transition: all var(--transition-base);
 }
 
 .tags-input:focus-within {
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 138, 101, 0.15);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
 }
 
 .tag {
@@ -157,7 +157,7 @@
   align-items: center;
   gap: var(--space-2);
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(255, 138, 101, 0.2);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
 }
 
 .tag button {
@@ -210,11 +210,11 @@
   font-size: var(--text-base);
   cursor: pointer;
   transition: all var(--transition-base);
-  box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 .submit-btn:hover {
-  box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4);
   transform: translateY(-2px);
 }
 

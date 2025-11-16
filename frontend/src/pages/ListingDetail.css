@@ -47,7 +47,7 @@
   text-transform: uppercase;
   margin-bottom: var(--space-2);
   letter-spacing: 0.5px;
-  box-shadow: 0 2px 8px rgba(255, 171, 145, 0.2);
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.2);
 }
 
 .listing-title {
@@ -96,7 +96,7 @@
 
 .spec-item:hover {
   border-color: var(--primary-light);
-  box-shadow: 0 4px 12px rgba(255, 138, 101, 0.1);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.1);
 }
 
 .spec-label {
@@ -123,7 +123,7 @@
   color: white;
   border-radius: 14px;
   padding: var(--space-6);
-  box-shadow: 0 10px 30px rgba(255, 138, 101, 0.3);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
 }
 
 .price-label {
@@ -152,15 +152,17 @@
 .interested-button {
   width: 100%;
   padding: var(--space-4);
-  background-color: white;
-  color: var(--primary);
-  border: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.9) 100%);
+  color: var(--primary-dark);
+  border: 2px solid rgba(255, 255, 255, 0.3);
   border-radius: 10px;
   font-weight: 700;
   font-size: var(--text-base);
   cursor: pointer;
   transition: all var(--transition-base);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
 .interested-button:hover {
@@ -194,7 +196,7 @@
   justify-content: center;
   font-weight: 800;
   font-size: var(--text-xl);
-  box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
 }
 
 .seller-details h4 {
@@ -246,6 +248,34 @@
 .thumbnail:hover,
 .thumbnail.active {
   border-color: var(--primary);
+}
+
+.delete-button {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: linear-gradient(135deg, var(--danger) 0%, #DC2626 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: var(--text-base);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+  margin-top: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.delete-button:hover {
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+  transform: translateY(-2px);
+}
+
+.delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
 @media (max-width: 768px) {

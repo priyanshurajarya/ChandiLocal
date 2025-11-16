@@ -13,6 +13,7 @@ export default function Purchase() {
   const [priceOption, setPriceOption] = useState('listed')
   const [notes, setNotes] = useState('')
   const [customPrice, setCustomPrice] = useState('')
+  const [phoneNumber, setPhoneNumber] = useState('')
   const [loading, setLoading] = useState(false)
 
   // Get real listing data from state
@@ -47,6 +48,7 @@ export default function Purchase() {
           buyerName: user.username,
           notes,
           contactOption,
+          phoneNumber: contactOption === 'phone' ? phoneNumber.replace(/\D/g, '').slice(-10) : '',
           offeredPrice: priceOption === 'listed' ? listing.price : parseInt(customPrice),
         })
       })
@@ -115,6 +117,22 @@ export default function Purchase() {
                   <div className="contact-option-label">Email</div>
                 </div>
               </div>
+              {contactOption === 'phone' && (
+                <div className="form-group" style={{ marginTop: 'var(--space-4)' }}>
+                  <label htmlFor="phoneNumber">Your Phone Number *</label>
+                  <input
+                    type="tel"
+                    id="phoneNumber"
+                    value={phoneNumber}
+                    onChange={(e) => setPhoneNumber(e.target.value)}
+                    placeholder="Enter your 10-digit phone number (e.g., 9876543210)"
+                    required
+                    pattern="[0-9]{10}"
+                    minLength={10}
+                    maxLength={10}
+                  />
+                </div>
+              )}
             </div>
 
             <div className="form-section">
@@ -153,7 +171,7 @@ export default function Purchase() {
               )}
             </div>
 
-            <button type="submit" className="submit-button" disabled={loading || (priceOption === 'custom' && !customPrice)}>
+            <button type="submit" className="submit-button" disabled={loading || (priceOption === 'custom' && !customPrice) || (contactOption === 'phone' && !phoneNumber)}>
               {loading ? 'Sending...' : 'Send Interest'}
             </button>
 
@@ -188,6 +206,12 @@ export default function Purchase() {
               <span className="summary-label">Contact Via</span>
               <span className="summary-value">{contactOption.toUpperCase()}</span>
             </div>
+            {contactOption === 'phone' && phoneNumber && (
+              <div className="summary-item">
+                <span className="summary-label">Phone Number</span>
+                <span className="summary-value">{phoneNumber}</span>
+              </div>
+            )}
             {user && (
               <div className="summary-item">
                 <span className="summary-label">Your Name</span>

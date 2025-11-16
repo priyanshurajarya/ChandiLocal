@@ -21,86 +21,7 @@ app.use(express.json({ limit: '50mb' }))
 app.use(express.urlencoded({ limit: '50mb', extended: true }))
 
 // Store for listings and notifications (in-memory for MVP)
-const listings = [
-  {
-    id: '1',
-    title: 'Fresh Organic Vegetables',
-    description: 'Freshly picked organic vegetables from local farms. Free delivery available.',
-    price: 299,
-    category: 'Products',
-    location: 'Sector 17, Chandi',
-    images: ['https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop'],
-    sellerId: 'seller1',
-    tags: ['organic', 'fresh', 'vegetables'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: '2',
-    title: 'Web Development Service',
-    description: 'Professional web development services. Custom websites, e-commerce platforms, and more.',
-    price: 15000,
-    category: 'Services',
-    location: 'Sector 22, Chandi',
-    images: ['https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop'],
-    sellerId: 'seller2',
-    tags: ['web', 'development', 'design'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: '3',
-    title: 'Local Café - Best Coffee in Town',
-    description: 'Cozy café with premium coffee, snacks, and a great atmosphere for work or meetings.',
-    price: 150,
-    category: 'Food',
-    location: 'Sector 35, Chandi',
-    images: ['https://images.unsplash.com/photo-1495474472645-4d71bcdd2085?w=400&h=300&fit=crop'],
-    sellerId: 'seller3',
-    tags: ['café', 'coffee', 'food'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: '4',
-    title: 'Graphic Design Services',
-    description: 'Professional graphic design for logos, banners, social media, and print materials.',
-    price: 5000,
-    category: 'Services',
-    location: 'Sector 17, Chandi',
-    images: ['https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop'],
-    sellerId: 'seller1',
-    tags: ['design', 'graphics', 'creative'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: '5',
-    title: 'Handmade Pottery & Ceramics',
-    description: 'Beautiful handcrafted pottery and ceramic items. Perfect for home décor or gifting.',
-    price: 800,
-    category: 'Products',
-    location: 'Sector 15, Chandi',
-    images: ['https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=400&h=300&fit=crop'],
-    sellerId: 'seller4',
-    tags: ['pottery', 'handmade', 'art'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  },
-  {
-    id: '6',
-    title: 'Yoga & Fitness Classes',
-    description: 'Professional yoga and fitness training. Online and offline classes available.',
-    price: 5000,
-    category: 'Services',
-    location: 'Sector 40, Chandi',
-    images: ['https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=300&fit=crop'],
-    sellerId: 'seller5',
-    tags: ['fitness', 'yoga', 'wellness'],
-    status: 'available',
-    createdAt: new Date().toISOString()
-  }
-]
+const listings = []
 const notifications = []
 const purchaseRequests = []
 
@@ -165,17 +86,51 @@ app.patch('/api/listings/:id', (req, res) => {
   res.json(listing)
 })
 
+// DELETE /api/listings/:id - Delete listing
+app.delete('/api/listings/:id', (req, res) => {
+  const listingIndex = listings.findIndex(l => l.id === req.params.id)
+
+  if (listingIndex === -1) {
+    return res.status(404).json({ error: 'Listing not found' })
+  }
+
+  const deletedListing = listings[listingIndex]
+  listings.splice(listingIndex, 1)
+
+  // Broadcast deletion to all connected clients
+  io.emit('listing-deleted', { id: req.params.id })
+
+  res.json({ message: 'Listing deleted successfully', listing: deletedListing })
+})
+
 // POST /api/purchase-requests - Create purchase request
 app.post('/api/purchase-requests', (req, res) => {
-  const { listingId, buyerId, buyerName, notes, contactOption, offeredPrice } = req.body
+  const { listingId, buyerId, buyerName, notes, contactOption, phoneNumber, offeredPrice } = req.body
+
+  // Clean and validate phone number - only 10 digits
+  let cleanPhoneNumber = ''
+  if (phoneNumber && phoneNumber.trim()) {
+    // Remove all non-digit characters
+    const digitsOnly = phoneNumber.replace(/\D/g, '')
+    // Take only last 10 digits (in case user entered country code)
+    cleanPhoneNumber = digitsOnly.slice(-10)
+    // Ensure it's exactly 10 digits
+    if (cleanPhoneNumber.length !== 10) {
+      cleanPhoneNumber = ''
+      console.log('Invalid phone number length:', digitsOnly.length)
+    } else {
+      console.log('Phone number cleaned and stored:', cleanPhoneNumber)
+    }
+  }
 
   const purchaseRequest = {
     id: Date.now().toString(),
     listingId,
     buyerId,
     buyerName,
-    notes,
-    contactOption,
+    notes: notes || '',
+    contactOption: contactOption || 'email',
+    phoneNumber: cleanPhoneNumber,
     offeredPrice: parseFloat(offeredPrice),
     status: 'pending',
     createdAt: new Date().toISOString()
@@ -189,12 +144,21 @@ app.post('/api/purchase-requests', (req, res) => {
     id: Date.now().toString(),
     type: 'purchase-request',
     title: `New Purchase Request for ${listing?.title}`,
-    message: `${buyerName} is interested in your listing. Offered price: ₹${offeredPrice}`,
+    message: `${buyerName} is interested in your listing. Offered price: ₹${offeredPrice}${cleanPhoneNumber ? ` | Phone: ${cleanPhoneNumber}` : ''}`,
     listingId,
     fromUserId: buyerId,
     read: false,
     createdAt: new Date().toISOString(),
-    meta: purchaseRequest
+    meta: {
+      id: purchaseRequest.id,
+      buyerName: purchaseRequest.buyerName,
+      buyerId: purchaseRequest.buyerId,
+      listingId: purchaseRequest.listingId,
+      offeredPrice: purchaseRequest.offeredPrice,
+      contactOption: purchaseRequest.contactOption,
+      phoneNumber: cleanPhoneNumber,
+      notes: purchaseRequest.notes
+    }
   }
 
   notifications.push(notification)
@@ -206,6 +170,74 @@ app.post('/api/purchase-requests', (req, res) => {
 // GET /api/notifications - Get all notifications
 app.get('/api/notifications', (req, res) => {
   res.json(notifications)
+})
+
+// DELETE /api/purchase-requests/:id - Delete purchase request
+app.delete('/api/purchase-requests/:id', (req, res) => {
+  const requestId = req.params.id
+  
+  // Find and remove purchase request
+  const requestIndex = purchaseRequests.findIndex(r => r.id === requestId)
+  if (requestIndex === -1) {
+    return res.status(404).json({ error: 'Purchase request not found' })
+  }
+
+  const deletedRequest = purchaseRequests[requestIndex]
+
+  // Find and remove associated notification(s) - match by listingId or buyerId/offeredPrice
+  const notificationIds = []
+  for (let i = notifications.length - 1; i >= 0; i--) {
+    const n = notifications[i]
+    if (n.type === 'purchase-request' && (
+      n.listingId === deletedRequest.listingId || 
+      n.meta?.listingId === deletedRequest.listingId ||
+      (n.meta?.buyerId === deletedRequest.buyerId && 
+       n.meta?.offeredPrice === deletedRequest.offeredPrice &&
+       Math.abs(new Date(n.createdAt) - new Date(deletedRequest.createdAt)) < 5000)
+    )) {
+      notificationIds.push(n.id)
+      notifications.splice(i, 1)
+    }
+  }
+
+  purchaseRequests.splice(requestIndex, 1)
+
+  // Broadcast deletion to all connected clients
+  io.emit('purchase-request-deleted', { id: requestId })
+  notificationIds.forEach(id => {
+    io.emit('notification-deleted', { id })
+  })
+
+  res.json({ message: 'Purchase request deleted successfully' })
+})
+
+// POST /api/broadcast - Broadcast message to all users
+app.post('/api/broadcast', (req, res) => {
+  const { title, message, fromUserId, fromUserName } = req.body
+
+  if (!title || !message) {
+    return res.status(400).json({ error: 'Title and message are required' })
+  }
+
+  const broadcastNotification = {
+    id: Date.now().toString(),
+    type: 'broadcast',
+    title: `📢 ${title}`,
+    message: message,
+    fromUserId: fromUserId || 'admin',
+    fromUserName: fromUserName || 'Admin',
+    read: false,
+    createdAt: new Date().toISOString(),
+    meta: {
+      isBroadcast: true
+    }
+  }
+
+  notifications.push(broadcastNotification)
+  io.emit('notification', broadcastNotification)
+  io.emit('broadcast', broadcastNotification)
+
+  res.status(201).json({ message: 'Broadcast sent successfully', notification: broadcastNotification })
 })
 
 // Authentication routes (simplified for MVP)

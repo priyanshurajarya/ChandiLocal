@@ -82,10 +82,32 @@ function AppRoutes() {
       )
     })
 
+    socket.on('listing-deleted', ({ id }) => {
+      setListings((prev) => prev.filter((l) => l.id !== id))
+    })
+
+    socket.on('broadcast', (notification) => {
+      setNotifications((prev) => [notification, ...prev])
+    })
+
+    socket.on('purchase-request-deleted', ({ id }) => {
+      setNotifications((prev) => prev.filter((n) => 
+        !(n.type === 'purchase-request' && (n.meta?.id === id || n.id === id))
+      ))
+    })
+
+    socket.on('notification-deleted', ({ id }) => {
+      setNotifications((prev) => prev.filter((n) => n.id !== id))
+    })
+
     return () => {
       socket.off('new-listing')
       socket.off('notification')
       socket.off('listing-updated')
+      socket.off('listing-deleted')
+      socket.off('broadcast')
+      socket.off('purchase-request-deleted')
+      socket.off('notification-deleted')
     }
   }, [])
 

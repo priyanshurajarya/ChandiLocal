@@ -1,13 +1,17 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useContext } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import { AppContext } from '../App'
+import toast from 'react-hot-toast'
 import './ListingDetail.css'
 
 export default function ListingDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user, setListings } = useContext(AppContext)
   const [selectedImage, setSelectedImage] = useState(0)
   const [listing, setListing] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     const fetchListing = async () => {
@@ -49,6 +53,35 @@ export default function ListingDetail() {
 
   const handleBuyClick = () => {
     navigate(`/buy/${id}`)
+  }
+
+  const canDelete = user && (user.role === 'admin' || listing?.sellerId === user.id)
+
+  const handleDelete = async () => {
+    if (!window.confirm('Are you sure you want to delete this listing? This action cannot be undone.')) {
+      return
+    }
+
+    setDeleting(true)
+    try {
+      const response = await fetch(`http://localhost:5000/api/listings/${id}`, {
+        method: 'DELETE'
+      })
+
+      if (response.ok) {
+        toast.success('Listing deleted successfully')
+        setListings((prev) => prev.filter((l) => l.id !== id))
+        navigate('/')
+      } else {
+        const error = await response.json()
+        toast.error(error.error || 'Failed to delete listing')
+      }
+    } catch (error) {
+      console.error('Error deleting listing:', error)
+      toast.error('Failed to delete listing')
+    } finally {
+      setDeleting(false)
+    }
   }
 
   return (
@@ -127,6 +160,15 @@ export default function ListingDetail() {
             <button className="interested-button" onClick={handleBuyClick}>
               Interested? Get Details
             </button>
+            {canDelete && (
+              <button 
+                className="delete-button" 
+                onClick={handleDelete}
+                disabled={deleting}
+              >
+                {deleting ? 'Deleting...' : '🗑️ Delete Listing'}
+              </button>
+            )}
           </div>
 
           <div className="seller-info">

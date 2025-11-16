@@ -39,6 +39,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p>&copy; 2024 Chandi Local. Supporting local businesses in Chandi.</p>
+          <p className="creator">Created by <strong>Priyanshu Raj Arya</strong></p>
         </div>
       </div>
     </footer>

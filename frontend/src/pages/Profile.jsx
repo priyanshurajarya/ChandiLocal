@@ -1,11 +1,13 @@
-import React, { useContext } from 'react'
+import React, { useContext, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppContext } from '../App'
+import toast from 'react-hot-toast'
 import './Profile.css'
 
 export default function Profile() {
-  const { user, listings } = useContext(AppContext)
+  const { user, listings, setListings } = useContext(AppContext)
   const navigate = useNavigate()
+  const [deletingId, setDeletingId] = useState(null)
 
   if (!user) {
     return (
@@ -20,6 +22,33 @@ export default function Profile() {
   // Get user's listings
   const userListings = listings.filter(l => l.sellerId === user.id)
   const listingCount = userListings.length
+
+  const handleDelete = async (listingId, e) => {
+    e.stopPropagation()
+    if (!window.confirm('Are you sure you want to delete this listing? This action cannot be undone.')) {
+      return
+    }
+
+    setDeletingId(listingId)
+    try {
+      const response = await fetch(`http://localhost:5000/api/listings/${listingId}`, {
+        method: 'DELETE'
+      })
+
+      if (response.ok) {
+        toast.success('Listing deleted successfully')
+        setListings((prev) => prev.filter((l) => l.id !== listingId))
+      } else {
+        const error = await response.json()
+        toast.error(error.error || 'Failed to delete listing')
+      }
+    } catch (error) {
+      console.error('Error deleting listing:', error)
+      toast.error('Failed to delete listing')
+    } finally {
+      setDeletingId(null)
+    }
+  }
 
   return (
     <div className="profile-page">
@@ -38,10 +67,19 @@ export default function Profile() {
             ) : (
               <div className="listings-summary">
                 {userListings.map(listing => (
-                  <div key={listing.id} className="listing-item">
-                    <div className="listing-item-title">{listing.title}</div>
-                    <div className="listing-item-price">₹{listing.price}</div>
-                    <div className="listing-item-category">{listing.category}</div>
+                  <div key={listing.id} className="listing-item" onClick={() => navigate(`/listing/${listing.id}`)}>
+                    <div className="listing-item-content">
+                      <div className="listing-item-title">{listing.title}</div>
+                      <div className="listing-item-price">₹{listing.price}</div>
+                      <div className="listing-item-category">{listing.category}</div>
+                    </div>
+                    <button 
+                      className="listing-delete-btn"
+                      onClick={(e) => handleDelete(listing.id, e)}
+                      disabled={deletingId === listing.id}
+                    >
+                      {deletingId === listing.id ? '⏳' : '🗑️'}
+                    </button>
                   </div>
                 ))}
               </div>
