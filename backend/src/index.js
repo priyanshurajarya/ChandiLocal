@@ -17,11 +17,90 @@ const io = new Server(httpServer, {
 
 // Middleware
 app.use(cors())
-app.use(express.json())
-app.use(express.urlencoded({ extended: true }))
+app.use(express.json({ limit: '50mb' }))
+app.use(express.urlencoded({ limit: '50mb', extended: true }))
 
 // Store for listings and notifications (in-memory for MVP)
-const listings = []
+const listings = [
+  {
+    id: '1',
+    title: 'Fresh Organic Vegetables',
+    description: 'Freshly picked organic vegetables from local farms. Free delivery available.',
+    price: 299,
+    category: 'Products',
+    location: 'Sector 17, Chandi',
+    images: ['https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop'],
+    sellerId: 'seller1',
+    tags: ['organic', 'fresh', 'vegetables'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: '2',
+    title: 'Web Development Service',
+    description: 'Professional web development services. Custom websites, e-commerce platforms, and more.',
+    price: 15000,
+    category: 'Services',
+    location: 'Sector 22, Chandi',
+    images: ['https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400&h=300&fit=crop'],
+    sellerId: 'seller2',
+    tags: ['web', 'development', 'design'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: '3',
+    title: 'Local Café - Best Coffee in Town',
+    description: 'Cozy café with premium coffee, snacks, and a great atmosphere for work or meetings.',
+    price: 150,
+    category: 'Food',
+    location: 'Sector 35, Chandi',
+    images: ['https://images.unsplash.com/photo-1495474472645-4d71bcdd2085?w=400&h=300&fit=crop'],
+    sellerId: 'seller3',
+    tags: ['café', 'coffee', 'food'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: '4',
+    title: 'Graphic Design Services',
+    description: 'Professional graphic design for logos, banners, social media, and print materials.',
+    price: 5000,
+    category: 'Services',
+    location: 'Sector 17, Chandi',
+    images: ['https://images.unsplash.com/photo-1561070791-2526d30994b5?w=400&h=300&fit=crop'],
+    sellerId: 'seller1',
+    tags: ['design', 'graphics', 'creative'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: '5',
+    title: 'Handmade Pottery & Ceramics',
+    description: 'Beautiful handcrafted pottery and ceramic items. Perfect for home décor or gifting.',
+    price: 800,
+    category: 'Products',
+    location: 'Sector 15, Chandi',
+    images: ['https://images.unsplash.com/photo-1578500494198-246f612d03b3?w=400&h=300&fit=crop'],
+    sellerId: 'seller4',
+    tags: ['pottery', 'handmade', 'art'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  },
+  {
+    id: '6',
+    title: 'Yoga & Fitness Classes',
+    description: 'Professional yoga and fitness training. Online and offline classes available.',
+    price: 5000,
+    category: 'Services',
+    location: 'Sector 40, Chandi',
+    images: ['https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&h=300&fit=crop'],
+    sellerId: 'seller5',
+    tags: ['fitness', 'yoga', 'wellness'],
+    status: 'available',
+    createdAt: new Date().toISOString()
+  }
+]
 const notifications = []
 const purchaseRequests = []
 

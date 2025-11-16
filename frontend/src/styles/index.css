@@ -1,25 +1,32 @@
 :root {
-  /* Colors - New Warm Palette */
-  --primary: #FF8A65;
-  --primary-light: #FFAB91;
-  --primary-dark: #E64A19;
-  --secondary: #FFAB91;
-  --accent: #FFCCBC;
-  --success: #A5D6A7;
-  --warning: #FFE082;
-  --danger: #EF9A9A;
-  --info: #90CAF9;
-  --neutral: #FFF3E0;
-  --background: #FFFBF7;
-  --surface: #ffffff;
-  --text-primary: #3E2723;
-  --text-secondary: #5D4037;
-  --text-tertiary: #795548;
-  --border: #D7CCC8;
+  /* Colors - Royal Premium Palette */
+  --primary: #6366F1;
+  --primary-light: #818CF8;
+  --primary-dark: #4F46E5;
+  --secondary: #8B5CF6;
+  --accent: #D946EF;
+  --teal: #0D9488;
+  --emerald: #10B981;
+  --gold: #F59E0B;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --danger: #EF4444;
+  --info: #0EA5E9;
+  --neutral: #F3F4F6;
+  --background: #F8FAFC;
+  --surface: #FFFFFF;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-tertiary: #64748B;
+  --border: #E2E8F0;
+  --glass-blur: 10px;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+  --glow-sm: 0 0 12px rgba(99, 102, 241, 0.15);
+  --glow-md: 0 0 24px rgba(99, 102, 241, 0.25);
+  --glow-lg: 0 0 32px rgba(99, 102, 241, 0.35);
 
   /* Typography */
   --font-display: 'Poppins', sans-serif;
@@ -46,10 +53,11 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  /* Transitions */
+  /* Transitions - Smooth & Energetic */
   --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-smooth: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 * {
@@ -139,10 +147,11 @@ input, textarea, select {
   font-family: inherit;
   font-size: inherit;
   border: 2px solid var(--border);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: var(--space-3) var(--space-4);
-  transition: all var(--transition-base);
-  background-color: rgba(255, 138, 101, 0.02);
+  transition: all var(--transition-smooth);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.02) 0%, rgba(139, 92, 246, 0.02) 100%);
+  color: var(--text-primary);
 }
 
 input::placeholder, textarea::placeholder {
@@ -152,8 +161,8 @@ input::placeholder, textarea::placeholder {
 input:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 4px rgba(255, 138, 101, 0.15);
-  background-color: rgba(255, 138, 101, 0.05);
+  box-shadow: var(--glow-md), 0 0 0 4px rgba(99, 102, 241, 0.1);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
 }
 
 input[type="text"], input[type="email"], input[type="password"], input[type="number"], textarea {
@@ -163,49 +172,80 @@ input[type="text"], input[type="email"], input[type="password"], input[type="num
 button {
   font-family: var(--font-display);
   font-size: inherit;
-  font-weight: 600;
+  font-weight: 700;
   border: none;
-  border-radius: 10px;
+  border-radius: 14px;
   padding: var(--space-3) var(--space-6);
   cursor: pointer;
-  transition: all var(--transition-base);
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  transition: all var(--transition-smooth);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
   color: white;
-  box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3);
+  box-shadow: var(--shadow-lg), var(--glow-md);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left var(--transition-smooth);
 }
 
 button:hover {
-  background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 100%);
-  box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
-  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--primary-light) 0%, #A78BFA 100%);
+  box-shadow: var(--shadow-xl), var(--glow-lg);
+  transform: translateY(-3px) scale(1.02);
+}
+
+button:hover::before {
+  left: 100%;
 }
 
 button:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(-1px) scale(0.99);
 }
 
 button:disabled {
-  opacity: 0.5;
+  opacity: 0.6;
   cursor: not-allowed;
   box-shadow: none;
   transform: none;
 }
 
-/* Cards */
+/* Cards - Premium Glassmorphism */
 .card {
-  background-color: var(--surface);
-  border-radius: 16px;
-  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: 20px;
+  border: 1px solid rgba(99, 102, 241, 0.1);
   padding: var(--space-6);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md), var(--glow-sm);
+  transition: all var(--transition-smooth);
   overflow: hidden;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
 }
 
 .card:hover {
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
-  border-color: var(--primary-light);
-  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl), var(--glow-md);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-4px) scale(1.01);
 }
 
 /* Utilities */
