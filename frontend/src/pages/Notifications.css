@@ -1,0 +1,19 @@
+/* Notifications.css */
+.notifications-page { padding: var(--space-8) 0; }
+.notifications-header { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; padding: var(--space-8) var(--space-4); margin-bottom: var(--space-8); }
+.notifications-container { max-width: 900px; margin: 0 auto; padding: 0 var(--space-4); }
+.notifications-filters { display: flex; gap: var(--space-3); margin-bottom: var(--space-6); flex-wrap: wrap; }
+.filter-btn { padding: var(--space-2) var(--space-4); border: 1px solid var(--border); border-radius: 20px; background: white; cursor: pointer; font-weight: 500; transition: all var(--transition-base); color: var(--text-primary); }
+.filter-btn:hover { background-color: rgba(255, 138, 101, 0.1); border-color: var(--primary); color: var(--primary); }
+.filter-btn.active { background-color: var(--primary); color: white; border-color: var(--primary); }
+.filter-btn.active:hover { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); box-shadow: 0 4px 12px rgba(255, 138, 101, 0.3); }
+.notifications-list { display: flex; flex-direction: column; gap: var(--space-4); }
+.notification-card { background-color: var(--surface); border-radius: 12px; padding: var(--space-6); border-left: 4px solid var(--accent); box-shadow: var(--shadow-md); transition: all var(--transition-base); cursor: pointer; }
+.notification-card:hover { box-shadow: var(--shadow-lg); transform: translateX(4px); }
+.notification-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: var(--space-2); }
+.notification-type { display: inline-block; background-color: #e0e7ff; color: var(--primary); padding: var(--space-1) var(--space-2); border-radius: 4px; font-size: var(--text-xs); font-weight: 600; }
+.notification-time { font-size: var(--text-sm); color: var(--text-tertiary); }
+.notification-title { font-weight: 600; font-size: var(--text-lg); margin-bottom: var(--space-1); }
+.notification-message { color: var(--text-secondary); margin-bottom: var(--space-2); }
+.notification-meta { font-size: var(--text-sm); color: var(--text-tertiary); }
+@media (max-width: 768px) { .notifications-filters { flex-direction: column; } }

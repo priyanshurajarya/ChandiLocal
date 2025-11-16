@@ -1,0 +1,9 @@
+{
+  "name": "chandi-local",
+  "version": "1.0.0",
+  "description": "Local marketplace for Chandi city",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ]
+}
